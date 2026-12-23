@@ -1,0 +1,38 @@
+Algorithms are the part of computer science that survives every change of
+language, framework and machine. A sorting routine written in Python today will
+be rewritten in something else in five years, but the reason one routine beats
+another will be the same reason it did before: the number of comparisons, the
+number of moves, and the way the work grows when the input grows.
+
+In the first lecture of this course we counted those steps by hand. Insertion
+sort on a reversed array does exactly n times n minus one over two comparisons,
+and the same number of shifts, which is why the trace on the slide matched the
+formula to the unit. Then we ran it and watched the clock. The clock agreed
+about the shape of the curve and disagreed about everything else: the same
+number of operations cost different amounts of time depending on whether they
+were reads or writes, and the machine did not care that the formula was exact.
+
+That gap between the count and the clock is the whole reason the course spends
+time on both. A count tells you which algorithm wins when the input is large. A
+clock tells you where the constant matters, and the constant is what decides
+whether the cutoff in a hybrid sort is three or sixteen. Neither one is the
+answer on its own, and a report that gives only one of them is half a report.
+
+Heaps enter the story for a different reason. Some problems never need a full
+order: they need the largest few items and nothing else. A heap of size k gives
+exactly that, and it costs about n log k instead of n log n, which for a text
+with a hundred thousand distinct words and a request for the top ten is the
+difference between sorting a library and reading a shelf. The heap also keeps
+the answer small while the input grows, which is why the same structure works
+on a stream that never ends.
+
+Graphs come last, and they are where the course stops being about arrays. A
+course catalogue is a directed graph: each course points at the courses that
+must come before it. A valid study plan is a topological order of that graph,
+and a plan that cannot exist is a cycle. The algorithm that finds the order is
+six lines of depth-first search, and the same six lines detect the cycle by
+looking for an edge back into a vertex that is still on the stack.
+
+What connects the four projects is not the code, which is short, but the habit
+of asking what the work grows like before asking how fast it ran. The habit is
+slow to build and easy to lose, and the only way to keep it is to measure.

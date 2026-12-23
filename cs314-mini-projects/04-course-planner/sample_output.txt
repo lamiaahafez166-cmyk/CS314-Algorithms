@@ -1,0 +1,72 @@
+Course Planner - topological sort of a prerequisite graph
+Python 3.10.12
+
+### The lecture example
+file: catalogs/lecture_example.txt
+courses: 5   prerequisite edges: 4
+
+topological sort took 0.008 ms
+
+study order (every prerequisite comes first):
+  Math101 -> Math201 -> Prog101 -> DataStruct -> Algo
+check: OK - every prerequisite comes first
+
+semester plan, at most 3 courses per semester:
+  semester 1: Math101, Prog101
+  semester 2: DataStruct, Math201
+  semester 3: Algo
+check: OK - credit limit respected, prerequisites in earlier semesters
+
+### A computer science programme
+file: catalogs/cs_program.txt
+courses: 21   prerequisite edges: 25
+
+topological sort took 0.017 ms
+
+study order (every prerequisite comes first):
+  ENGL101 -> PHYS101 -> PHYS102 -> CS101 -> CS102 -> CS231 -> CS211 -> CS212 -> CS311 -> MATH101 -> CS201 -> CS302 -> CS421 -> CS491 -> CS301 -> CS401 -> MATH102 -> MATH201 -> STAT201 -> CS411 -> CS490
+check: OK - every prerequisite comes first
+
+semester plan, at most 3 courses per semester:
+  semester 1: CS101, ENGL101, MATH101
+  semester 2: CS102, MATH102, PHYS101
+  semester 3: CS201, CS211, CS231
+  semester 4: CS212, CS302, MATH201
+  semester 5: CS301, CS311, PHYS102
+  semester 6: CS401, CS421, STAT201
+  semester 7: CS411, CS491
+  semester 8: CS490
+check: OK - credit limit respected, prerequisites in earlier semesters
+
+### An impossible catalogue
+file: catalogs/impossible.txt
+courses: 6   prerequisite edges: 6
+
+topological sort took 0.010 ms
+
+IMPOSSIBLE PLAN: the prerequisites contain a cycle.
+  cycle: CS301 -> CS401 -> CS301
+  these courses each wait for another course in the cycle, so none
+  of them can ever be taken first. Break the cycle to get an order.
+  no study order and no semester plan can be produced.
+
+### Benchmark: topological sort on random DAGs
+edges always point forward, so every graph is acyclic by construction
+
+   courses        edges    time_ms      valid    cycle?
+-------------------------------------------------------
+      1000         1984       0.64        yes      none
+      5000        10080       3.83        yes      none
+     10000        20062       8.30        yes      none
+     50000       100266      57.68        yes      none
+    100000       200143     151.20        yes      none
+
+### Cycle detection on a graph with one planted back edge
+
+   courses      edges      time_ms  cycle len
+---------------------------------------------
+      1000       1968         4.84          3
+      5000      10043         1.18          3
+     10000      19874         5.10          3
+     50000     100097        32.93          3
+

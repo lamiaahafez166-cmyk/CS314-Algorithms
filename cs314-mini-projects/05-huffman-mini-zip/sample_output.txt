@@ -1,0 +1,11 @@
+Mini ZIP Compressor - results
+================================================================================================
+file                orig B    comp B    ratio   saving  H bit/s  bound B    hdr B  symbols  round trip
+------------------------------------------------------------------------------------------------
+english.txt           2316      1406    1.65x    39.3%    4.376     1267      129       55  OK
+log_lines.txt        24673     14239    1.73x    42.3%    4.546    14020      117       36  OK
+mixed_ar_en.txt       2209      1490    1.48x    32.5%    4.677     1292      184       84  OK
+repetitive.txt       14580      4059    3.59x    72.2%    2.102     3831       31        6  OK
+------------------------------------------------------------------------------------------------
+bound B = ceil(entropy x length / 8), the smallest any code on these
+frequencies could reach; header B is the code table stored in the file.

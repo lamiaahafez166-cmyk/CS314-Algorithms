@@ -1,0 +1,40 @@
+Why Huffman Coding Still Matters
+
+Every file on a computer is a string of bytes, and most files contain the same
+bytes far more often than others. In an English text the letter "e" appears
+about twelve times more often than the letter "z", and the space character
+appears more often than any letter at all. A fixed-length code such as ASCII
+ignores that fact: it spends eight bits on "e" and eight bits on "z", even
+though "e" carries much less information.
+
+Huffman coding, published by David Huffman in 1952 while he was a graduate
+student, fixes this by giving short codes to frequent bytes and long codes to
+rare ones. The rule is greedy and local: repeatedly take the two rarest
+symbols, join them under a parent whose weight is their sum, and put the parent
+back into the queue. When one node is left, that node is the root, and the path
+from the root to each symbol spells its code, with left meaning zero and right
+meaning one.
+
+Because the two rarest symbols always end up deepest in the tree, no code is a
+prefix of another. A decoder can therefore read the bit stream from left to
+right, walk down the tree, and emit a symbol every time it reaches a leaf,
+without any separators between symbols. That prefix property is what makes the
+scheme practical, and it costs nothing to maintain.
+
+The result is a code whose average length is close to the entropy of the
+source, which is the theoretical floor for any code that codes one symbol at a
+time. On ordinary English prose, Huffman coding usually saves between thirty
+and fifty percent, and on repetitive data such as logs or source code it can
+save much more.
+
+The price is that the decoder needs the code table, so the frequencies have to
+be stored or sent along with the data, and the encoder needs two passes over
+the input: one to count, one to encode. For very small files the table can cost
+more than it saves, which is why real archivers fall back to storing the file
+raw when compression does not pay.
+
+Modern formats such as ZIP, JPEG and MP3 still use Huffman coding or a close
+relative of it, usually combined with a second stage that removes repetition
+across symbols. The algorithm itself has not changed much in seventy years,
+which is a good sign: a simple greedy rule that is provably optimal for its
+problem does not need to be replaced.

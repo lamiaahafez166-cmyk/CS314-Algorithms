@@ -1,0 +1,8 @@
+# The example from the lecture slide "Project: Course Planner"
+# Prog101 -> DataStruct -> Algo
+# Math101 -> Math201    -> Algo
+Prog101:
+Math101:
+DataStruct: Prog101
+Math201: Math101
+Algo: DataStruct, Math201

@@ -1,0 +1,7 @@
+# A catalogue whose prerequisites form a cycle: no study order exists.
+CS101:
+CS201: CS101
+CS301: CS201, CS401
+CS401: CS301
+MATH101:
+STAT201: MATH101, CS301
